@@ -171,3 +171,14 @@ Miller TE, El Farran CA, Couturier CP, et al.
 **Programs, origins and immunomodulatory functions of myeloid cells in glioma.**  
 *Nature*. 2025;640:1072-1082.  
 doi:10.1038/s41586-025-08633-8
+
+## How this relates to cNMF
+
+This package calculates per-cell usage of existing gene programs using
+fixed-reference non-negative matrix factorization (NMF).
+
+It uses scikit-learn and does not run the original consensus NMF
+pipeline or discover new gene programs.
+
+Original cNMF: [Kotliar et al.](https://github.com/dylkot/cNMF).
+Glioma reference programs: [Miller et al. (2025)](https://doi.org/10.1038/s41586-025-08633-8).
