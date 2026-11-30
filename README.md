@@ -138,6 +138,7 @@ The workflow:
 4. Fits non-negative matrix factorization with the reference matrix `H` fixed.
 5. Converts each cell's fitted program weights in `W` to percentages.
 
+This package calculates per-cell usage of existing gene programs usingfixed-reference non-negative matrix factorization (NMF).
 The package does not perform library-size normalization, log transformation, highly variable gene selection, batch correction, gene-name conversion, or missing-gene imputation.
 Gene matching, scaling, NMF settings, and usage normalization are fixed by the package to preserve reproducibility. Bundled reference files are verified against stored SHA-256 hashes when they are loaded to detect accidental modification of the reference spectra.
 
@@ -171,14 +172,3 @@ Miller TE, El Farran CA, Couturier CP, et al.
 **Programs, origins and immunomodulatory functions of myeloid cells in glioma.**  
 *Nature*. 2025;640:1072-1082.  
 doi:10.1038/s41586-025-08633-8
-
-## How this relates to cNMF
-
-This package calculates per-cell usage of existing gene programs using
-fixed-reference non-negative matrix factorization (NMF).
-
-It uses scikit-learn and does not run the original consensus NMF
-pipeline or discover new gene programs.
-
-Original cNMF: [Kotliar et al.](https://github.com/dylkot/cNMF).
-Glioma reference programs: [Miller et al. (2025)](https://doi.org/10.1038/s41586-025-08633-8).
