@@ -165,8 +165,6 @@ The software source code is licensed under the [MIT License](LICENSE).
 The bundled reference spectra are distributed under the Creative Commons Attribution 4.0 International License (CC BY 4.0). See the [reference spectra license](src/cnmf_usage/data/references/LICENSE) for attribution and modification information.
 
 ## Citation
-## Citation
-
 If you use the `cnmf-usage` package in your research, please cite:
 
 Crane AJ, Sathish Kumar V, Patel S, Miller TE.  
