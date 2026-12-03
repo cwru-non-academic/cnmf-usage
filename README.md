@@ -165,10 +165,18 @@ The software source code is licensed under the [MIT License](LICENSE).
 The bundled reference spectra are distributed under the Creative Commons Attribution 4.0 International License (CC BY 4.0). See the [reference spectra license](src/cnmf_usage/data/references/LICENSE) for attribution and modification information.
 
 ## Citation
+## Citation
 
-If you use the human glioma reference programs, please cite:
+If you use the `cnmf-usage` package in your research, please cite:
+
+Crane AJ, Sathish Kumar V, Patel S, Miller TE.  
+**Cross-Species Projection of Human Glioma Myeloid Programs Identifies Transcriptionally Conserved Immunomodulatory States in Murine Models.**  
+*Life*. 2026;16(12):2061.  
+https://doi.org/10.3390/life16122061
+
+If you use the human glioma reference programs, please also cite:
 
 Miller TE, El Farran CA, Couturier CP, et al.  
 **Programs, origins and immunomodulatory functions of myeloid cells in glioma.**  
 *Nature*. 2025;640:1072-1082.  
-doi:10.1038/s41586-025-08633-8
+https://doi.org/10.1038/s41586-025-08633-8
