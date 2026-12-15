@@ -1,48 +1,60 @@
-name: publish
+name: Publish to PyPI
 
 on:
   release:
     types: [published]
+
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing Git tag to publish, for example 0.1.0"
+        required: true
+        type: string
 
 permissions:
   contents: read
 
 jobs:
   build:
+    name: Build package
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: astral-sh/setup-uv@v6
+      - name: Check out the release code
+        uses: actions/checkout@v4
         with:
-          python-version: "3.11"
+          ref: ${{ github.event_name == 'workflow_dispatch' && format('refs/tags/{0}', inputs.tag) || github.sha }}
 
-      - name: Build distributions
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.14"
+
+      - name: Build wheel and source distribution
         run: uv build
 
-      - name: Upload distributions
+      - name: Save package files
         uses: actions/upload-artifact@v4
         with:
           name: python-package-distributions
           path: dist/
+          if-no-files-found: error
 
   publish:
+    name: Publish package to PyPI
     needs: build
     runs-on: ubuntu-latest
-
-    environment:
-      name: pypi
+    environment: pypi
 
     permissions:
       id-token: write
 
     steps:
-      - name: Download distributions
+      - name: Download package files
         uses: actions/download-artifact@v4
         with:
           name: python-package-distributions
           path: dist/
 
-      - name: Publish to PyPI
+      - name: Upload to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
