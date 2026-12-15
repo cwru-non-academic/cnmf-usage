@@ -1,5 +1,7 @@
 # Contributing
 
+Contributions to cnmf-usage are highly welcome! 
+
 Contributions to `cnmf-usage` should preserve the package's numerical behavior unless a numerical change is intentional and documented.
 
 ## Development setup
