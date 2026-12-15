@@ -1,6 +1,16 @@
 <h1 align="center">cnmf-usage</h1>
 
-`cnmf-usage` back-calculates per-cell cNMF program usage from fixed reference spectra using raw or corrected counts stored in an AnnData object
+<p align="center">
+  <a href="https://pypi.org/project/cnmf-usage/"><img src="https://img.shields.io/pypi/v/cnmf-usage" alt="PyPI"></a>
+  <a href="https://pypi.org/project/cnmf-usage/"><img src="https://img.shields.io/pypi/pyversions/cnmf-usage" alt="Python versions"></a>
+  <a href="https://github.com/cwru-non-academic/cnmf-usage/actions/workflows/tests.yml"><img src="https://github.com/cwru-non-academic/cnmf-usage/actions/workflows/tests.yml/badge.svg?branch=main" alt="Tests"></a>
+  <a href="https://codecov.io/gh/cwru-non-academic/cnmf-usage"><img src="https://codecov.io/gh/cwru-non-academic/cnmf-usage/graph/badge.svg" alt="Coverage"></a>
+  <a href="https://github.com/astral-sh/ruff"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json" alt="Ruff"></a>
+  <a href="https://doi.org/10.3390/life16122061"><img src="https://img.shields.io/badge/publication-Life-blue" alt="Publication"></a>
+  <a href="https://cnmf-usage.tymillerlab.org/"><img src="https://img.shields.io/badge/web_app-open-blue" alt="Web app"></a>
+</p>
+
+<p align="center"> Back-calculates per-cell cNMF program usage from fixed reference spectra using raw or corrected counts stored in an AnnData object </p>
 
 ## Scope
 
@@ -21,30 +31,29 @@ Program names are defined by each reference and are not necessarily identical be
 
 ## Installation
 
-Requires Python 3.14. Clone the repository:
-```bash
-git clone https://github.com/cwru-non-academic/cnmf-usage.git
-cd cnmf-usage
-```
-
-### Via uv (recommended)
-
-Installs the exact validated environment from `uv.lock`. uv downloads Python 3.14 if needed.
-```bash
-uv sync --no-dev
-uv run cnmf-usage --version
-```
-> `uv run` works inside the repository folder. To use `cnmf-usage` from any folder, activate the environment first: `source .venv/bin/activate`.
+Supports Python 3.12, 3.13, and 3.14. Installation in a dedicated Python environment is recommended. All supported Python versions use the same pinned runtime dependencies.
 
 ### Via pip
+
 ```bash
-python3.14 -m venv .venv
+pip install cnmf-usage
+```
+
+### Via uv
+
+```bash
+uv venv --python 3.14
 source .venv/bin/activate
-python -m pip install .
+uv pip install cnmf-usage
+```
+
+Python 3.12 or 3.13 can also be used to create the environment.
+
+### Verify installation
+
+```bash
 cnmf-usage --version
 ```
-> With pip, the main dependency versions match the validated environment, but other dependency versions can differ.
-> Conda users: Create an environment with `python=3.14`, activate it, then run `python -m pip install .`.
 
 ## Input
 
@@ -138,7 +147,7 @@ The workflow:
 4. Fits non-negative matrix factorization with the reference matrix `H` fixed.
 5. Converts each cell's fitted program weights in `W` to percentages.
 
-This package calculates per-cell usage of existing gene programs usingfixed-reference non-negative matrix factorization (NMF).
+This package calculates per-cell usage of existing gene programs using fixed-reference non-negative matrix factorization (NMF).
 The package does not perform library-size normalization, log transformation, highly variable gene selection, batch correction, gene-name conversion, or missing-gene imputation.
 Gene matching, scaling, NMF settings, and usage normalization are fixed by the package to preserve reproducibility. Bundled reference files are verified against stored SHA-256 hashes when they are loaded to detect accidental modification of the reference spectra.
 
