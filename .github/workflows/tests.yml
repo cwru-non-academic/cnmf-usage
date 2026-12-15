@@ -7,17 +7,21 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13", "3.14"]
 
     steps:
       - uses: actions/checkout@v4
 
       - uses: astral-sh/setup-uv@v6
         with:
-          python-version: "3.14"
+          python-version: ${{ matrix.python-version }}
           enable-cache: true
 
       - name: Install
-        run: uv sync --frozen --group dev
+        run: uv sync --locked --python ${{ matrix.python-version }} --group dev
 
       - name: Ruff
         run: |
@@ -25,14 +29,14 @@ jobs:
           uvx ruff format --check src tests
 
       - name: Tests
-        run: uv run pytest -q tests/
+        run: uv run --no-sync pytest -q tests/
 
       - name: Build wheel
-        run: uv build --wheel
+        run: uv build --wheel --python ${{ matrix.python-version }}
 
       - name: Install wheel in clean environment
         run: |
-          uv venv --python 3.14 /tmp/cnmf-wheel-test
+          uv venv --python ${{ matrix.python-version }} /tmp/cnmf-wheel-test
           uv pip install --python /tmp/cnmf-wheel-test/bin/python dist/*.whl
 
       - name: Test installed package
